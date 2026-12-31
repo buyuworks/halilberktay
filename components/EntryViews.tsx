@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight, BookOpen, FileText, Headphones, CirclePlay, PenLine } from "lucide-react";
+import { ArrowUpRight, BookOpen, FileText, Headphones, CirclePlay, PenLine, Feather } from "lucide-react";
 import type { ArchiveEntry } from "@/lib/content";
 import type { ContentType, TopicId } from "@/lib/types";
 import { TOPICS } from "@/data/topics";
@@ -7,6 +7,7 @@ import { Highlight } from "@/components/Highlight";
 import { cx, formatDateShort } from "@/lib/format";
 
 const ICON: Record<ContentType, typeof FileText> = {
+  Blog: Feather,
   Makale: FileText,
   Video: CirclePlay,
   "Ses Kaydı": Headphones,

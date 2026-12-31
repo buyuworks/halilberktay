@@ -38,10 +38,12 @@ export default function RadarPage() {
               </li>
             ))}
           </ul>
+          {RADAR.some((r) => r.placeholder) && (
           <p className="meta mt-4 border border-dashed border-rule p-3 leading-relaxed">
             Prototip notu: Eserler gerçektir; yorum alanları Halil Berktay&apos;ın kendi notları için boş bırakıldı.
             Canlıda bu akış, telefondan bir bağlantı ve iki cümleyle güncellenebilen kısa bir formla beslenecek.
           </p>
+          )}
         </div>
       </header>
       <div className="mt-12 rule-double">
