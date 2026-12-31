@@ -31,7 +31,7 @@ export type Source =
   | "Periplus"
   | "Kitap Bölümü";
 
-export type ContentType = "Blog" | "Makale" | "Video" | "Ses Kaydı" | "Kitap" | "Kenar Notu";
+export type ContentType = "Makale" | "Video" | "Ses Kaydı" | "Kitap" | "Kenar Notu";
 
 export interface Article {
   id: string;

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight, BookOpen, FileText, Headphones, CirclePlay, PenLine, Feather } from "lucide-react";
+import { ArrowUpRight, BookOpen, FileText, Headphones, CirclePlay, PenLine } from "lucide-react";
 import type { ArchiveEntry } from "@/lib/content";
 import type { ContentType, TopicId } from "@/lib/types";
 import { TOPICS } from "@/data/topics";
@@ -7,7 +7,6 @@ import { Highlight } from "@/components/Highlight";
 import { cx, formatDateShort } from "@/lib/format";
 
 const ICON: Record<ContentType, typeof FileText> = {
-  Blog: Feather,
   Makale: FileText,
   Video: CirclePlay,
   "Ses Kaydı": Headphones,
@@ -41,7 +40,7 @@ export function TopicTag({ id, href = true, active = false }: { id: TopicId; hre
 
 /** Arşiv listesi satırı — katalog fişi düzeni: sol künye sütunu + başlık/özet */
 export function ArchiveRow({ e, query = "" }: { e: ArchiveEntry; query?: string }) {
-  const internal = e.type !== "Kenar Notu";
+  const internal = !e.href.startsWith("http");
   const Title = (
     <span className="font-display text-[1.35rem] sm:text-[1.5rem] leading-[1.15] link-underline">
       <span lang={e.lang}>

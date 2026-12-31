@@ -2,14 +2,13 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { ARTICLES, ARTICLE_SERIES } from "@/data/articles";
 import { BOOKS } from "@/data/books";
-import { RADAR } from "@/data/radar";
-import { BLOG, blogHref } from "@/lib/blog";
+import { NOTLAR, notHref } from "@/lib/notlar";
+import { NOTLAR_BOLUMU } from "@/lib/section";
 import { VIDEOS, VIDEO_SERIES } from "@/data/videos";
 import { TIMELINE } from "@/data/timeline";
 import { buildIndex, STATS } from "@/lib/content";
 import { showcaseData } from "@/lib/showcase";
 import { formatDate, formatDateShort } from "@/lib/format";
-import { RadarFeed } from "@/components/RadarFeed";
 import { ArchiveShowcase } from "@/components/ArchiveShowcase";
 import { BookCover } from "@/components/BookCover";
 import { VideoShelf } from "@/components/VideoShelf";
@@ -62,22 +61,42 @@ export function NotesHead({ id, size = "md" }: { id: string; size?: "md" | "lg" 
     <div>
       <div className="flex items-center gap-2.5">
         <LiveDot />
-        <p className="kicker text-accent">Kenar Notları</p>
+        <p className="kicker text-accent">{NOTLAR_BOLUMU.ad}</p>
       </div>
       <h2 id={id} className={size === "lg" ? "font-display text-headline mt-3 tracking-[-0.01em]" : "font-display text-[2rem] leading-tight mt-2"}>
-        Bugünlerde masamda
+        {NOTLAR_BOLUMU.baslik}
       </h2>
-      <p className="meta mt-2">Okuduklarım, izlediklerim, takip ettiklerim</p>
+      <p className="meta mt-2">{NOTLAR_BOLUMU.altBaslik}</p>
     </div>
   );
 }
 
 export function NotesAllLink({ className = "" }: { className?: string }) {
   return (
-    <Link href="/kenar-notlari/" className={`group inline-flex items-center gap-2 text-sm text-accent ${className}`}>
-      <span className="link-underline">Tüm kenar notları</span>
+    <Link href={NOTLAR_BOLUMU.yol} className={`group inline-flex items-center gap-2 text-sm text-accent ${className}`}>
+      <span className="link-underline">Tüm {NOTLAR_BOLUMU.ad.toLocaleLowerCase("tr")}</span>
       <ArrowRight size={15} className="transition-transform group-hover:translate-x-1" />
     </Link>
+  );
+}
+
+/** Son kenar notları: ana sayfa ilk ekran sağ sütunu */
+export function NotesList({ count = 3 }: { count?: number }) {
+  const posts = NOTLAR.slice(0, count);
+  if (posts.length === 0) return <p className="font-display text-[1.22rem] leading-snug text-ink-soft">İlk yazı yakında burada.</p>;
+  return (
+    <ol>
+      {posts.map((p) => (
+        <li key={p.slug} className="py-6 border-t border-rule first:border-t-0 first:pt-0">
+          <Link href={notHref(p)} className="group block">
+            <span className="meta">{formatDate(p.date)}</span>
+            <span className="block mt-2 font-display text-[1.45rem] leading-snug link-underline">{p.title}</span>
+            {p.subtitle && <span className="block mt-2 font-display italic text-[1.1rem] text-ink-soft leading-snug">{p.subtitle}</span>}
+            <span className="meta block mt-2">{p.readingTime} dk okuma</span>
+          </Link>
+        </li>
+      ))}
+    </ol>
   );
 }
 
@@ -86,60 +105,10 @@ export function NotesColumn({ count = 3 }: { count?: number }) {
     <aside aria-labelledby="notlar-baslik" className="flex flex-col h-full">
       <NotesHead id="notlar-baslik" />
       <div className="mt-9 flex-1">
-        <RadarFeed items={RADAR.slice(0, count)} />
+        <NotesList count={count} />
       </div>
-      <NotesAllLink className="mt-6" />
+      {NOTLAR.length > 0 && <NotesAllLink className="mt-6" />}
     </aside>
-  );
-}
-
-/** Ana sayfa ilk ekran, sağ sütun: Blog'un son yazıları */
-export function BlogColumn({ count = 3 }: { count?: number }) {
-  const posts = BLOG.slice(0, count);
-  return (
-    <aside aria-labelledby="blog-baslik" className="flex flex-col h-full">
-      <div>
-        <p className="kicker text-accent">Blog</p>
-        <h2 id="blog-baslik" className="font-display text-[2rem] leading-tight mt-2">Son yazılar</h2>
-      </div>
-      <div className="mt-9 flex-1">
-        {posts.length === 0 ? (
-          <p className="font-display text-[1.22rem] leading-snug text-ink-soft">İlk yazı yakında burada.</p>
-        ) : (
-          <ol>
-            {posts.map((p) => (
-              <li key={p.slug} className="py-6 border-t border-rule first:border-t-0 first:pt-0">
-                <Link href={blogHref(p)} className="group block">
-                  <span className="meta">{formatDate(p.date)}</span>
-                  <span className="block mt-2 font-display text-[1.45rem] leading-snug link-underline">{p.title}</span>
-                  {p.subtitle && <span className="block mt-2 font-display italic text-[1.1rem] text-ink-soft leading-snug">{p.subtitle}</span>}
-                  <span className="meta block mt-2">{p.readingTime} dk okuma</span>
-                </Link>
-              </li>
-            ))}
-          </ol>
-        )}
-      </div>
-      {posts.length > 0 && (
-        <Link href="/blog/" className="group inline-flex items-center gap-2 text-sm text-accent mt-6">
-          <span className="link-underline">Tüm yazılar</span>
-          <ArrowRight size={15} className="transition-transform group-hover:translate-x-1" />
-        </Link>
-      )}
-    </aside>
-  );
-}
-
-export function NotesStrip() {
-  return (
-    <section className={`${WRAP} pt-14 lg:pt-16`} aria-labelledby="notlar-serit">
-      <div className="flex items-end justify-between gap-6 mb-8">
-        <NotesHead id="notlar-serit" />
-        <NotesAllLink className="hidden sm:inline-flex shrink-0" />
-      </div>
-      <RadarFeed items={RADAR.slice(0, 3)} variant="strip" />
-      <NotesAllLink className="sm:hidden mt-8" />
-    </section>
   );
 }
 

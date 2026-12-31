@@ -1,10 +1,9 @@
 import { ARTICLES, ARTICLE_SERIES } from "@/data/articles";
 import { BOOKS } from "@/data/books";
 import { VIDEOS, VIDEO_SERIES } from "@/data/videos";
-import { RADAR } from "@/data/radar";
-import { BLOG, blogHref } from "@/lib/blog";
+import { NOTLAR, notHref } from "@/lib/notlar";
 import { TOPICS } from "@/data/topics";
-import type { Article, Book, ContentType, RadarItem, TopicId, Video } from "@/lib/types";
+import type { Article, Book, ContentType, TopicId, Video } from "@/lib/types";
 
 /* ------------------------------------------------------------------
    BİRLEŞİK İNDEKS
@@ -96,33 +95,19 @@ export function buildIndex(): ArchiveEntry[] {
     tags: x.tags,
     kind: x.role,
   }));
-  const r: ArchiveEntry[] = RADAR.filter((x) => !x.placeholder).map((x: RadarItem) => ({
-    id: x.id,
+  const r: ArchiveEntry[] = NOTLAR.map((x) => ({
+    id: `not-${x.slug}`,
     type: "Kenar Notu",
-    title: x.itemTitle,
-    summary: x.berktayComment,
-    href: `/kenar-notlari/#${x.id}`,
-    external: x.externalUrl,
-    date: x.date,
-    year: +x.date.slice(0, 4),
-    source: x.author ? `${x.author} · ${x.itemSource}` : x.itemSource,
-    tags: x.tags ?? [],
-    kind: x.category,
-    sample: (x.placeholder && !!x.berktayComment) || undefined,
-  }));
-  const bl: ArchiveEntry[] = BLOG.map((x) => ({
-    id: `blog-${x.slug}`,
-    type: "Blog",
     title: x.title,
     summary: x.subtitle ?? "",
-    href: blogHref(x),
+    href: notHref(x),
     date: x.date,
     year: +x.date.slice(0, 4),
-    source: "Blog",
+    source: "Kenar Notları",
     tags: [],
     readingTime: x.readingTime,
   }));
-  return [...bl, ...a, ...v, ...b, ...r].sort((p, q) => q.date.localeCompare(p.date));
+  return [...r, ...a, ...v, ...b].sort((p, q) => q.date.localeCompare(p.date));
 }
 
 export function relatedArticles(article: Article, n = 4): Article[] {

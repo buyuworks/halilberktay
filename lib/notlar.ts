@@ -2,18 +2,19 @@ import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
 import { marked } from "marked";
+import { NOTLAR_BOLUMU } from "@/lib/section";
 
 /* ------------------------------------------------------------------
-   BLOG
-   Yazılar icerik/blog/*.md dosyalarındadır (üstte başlık/tarih bilgisi,
-   altta Markdown metin). Halil Berktay bunları /yonetim/ yazı ekranından
-   yazar; ekran dosyayı depoya kaydeder, site birkaç dakika içinde yeniden
-   derlenir. Dosya adı (uzantısız) yazının adresidir: /blog/<dosya-adi>/
+   KENAR NOTLARI · Halil Berktay'ın bu sitede yayımladığı yazılar
+   Yazılar icerik/kenar-notlari/*.md dosyalarındadır (üstte başlık/tarih,
+   altta Markdown metin). Hoca ya da Sena bunları /yonetim/ yazı ekranından
+   yazar; ekran dosyayı depoya kaydeder, site birkaç dakikada yeniden derlenir.
+   Dosya adı (uzantısız) yazının adresidir: /kenar-notlari/<dosya-adi>/
 ------------------------------------------------------------------- */
 
-const DIR = path.join(process.cwd(), "icerik", "blog");
+const DIR = path.join(process.cwd(), "icerik", "kenar-notlari");
 
-export interface BlogPost {
+export interface Not {
   slug: string;
   title: string;
   /** Yazarın kendi alt başlığı/girişi (isteğe bağlı) */
@@ -27,7 +28,7 @@ export interface BlogPost {
 
 const gun = (d: unknown) => (d instanceof Date ? d.toISOString() : String(d ?? "")).slice(0, 10);
 
-function oku(): BlogPost[] {
+function oku(): Not[] {
   if (!fs.existsSync(DIR)) return [];
   return fs
     .readdirSync(DIR)
@@ -53,5 +54,5 @@ function oku(): BlogPost[] {
     .sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug));
 }
 
-export const BLOG: BlogPost[] = oku();
-export const blogHref = (p: { slug: string }) => `/blog/${p.slug}/`;
+export const NOTLAR: Not[] = oku();
+export const notHref = (p: { slug: string }) => `${NOTLAR_BOLUMU.yol}${p.slug}/`;

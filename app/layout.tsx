@@ -5,7 +5,6 @@ import "./globals.css";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { CommandPalette } from "@/components/CommandPalette";
-import { HAS_REAL_NOTES } from "@/data/radar";
 
 const newsreader = Newsreader({
   subsets: ["latin", "latin-ext"],
@@ -61,12 +60,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <a href="#icerik" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] bg-ink text-paper px-3 py-2 text-sm">
           İçeriğe geç
         </a>
-        <SiteHeader showNotes={HAS_REAL_NOTES} />
+        <SiteHeader />
         <main id="icerik" className="flex-1">
           {children}
         </main>
-        <SiteFooter showNotes={HAS_REAL_NOTES} />
-        <CommandPalette showNotes={HAS_REAL_NOTES} />
+        <SiteFooter />
+        <CommandPalette />
       </body>
     </html>
   );
