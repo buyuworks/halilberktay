@@ -2,6 +2,7 @@ import { ARTICLES, ARTICLE_SERIES } from "@/data/articles";
 import { BOOKS } from "@/data/books";
 import { VIDEOS, VIDEO_SERIES } from "@/data/videos";
 import { RADAR } from "@/data/radar";
+import { BLOG, blogHref } from "@/lib/blog";
 import { TOPICS } from "@/data/topics";
 import type { Article, Book, ContentType, RadarItem, TopicId, Video } from "@/lib/types";
 
@@ -109,7 +110,19 @@ export function buildIndex(): ArchiveEntry[] {
     kind: x.category,
     sample: (x.placeholder && !!x.berktayComment) || undefined,
   }));
-  return [...a, ...v, ...b, ...r].sort((p, q) => q.date.localeCompare(p.date));
+  const bl: ArchiveEntry[] = BLOG.map((x) => ({
+    id: `blog-${x.slug}`,
+    type: "Blog",
+    title: x.title,
+    summary: x.subtitle ?? "",
+    href: blogHref(x),
+    date: x.date,
+    year: +x.date.slice(0, 4),
+    source: "Blog",
+    tags: [],
+    readingTime: x.readingTime,
+  }));
+  return [...bl, ...a, ...v, ...b, ...r].sort((p, q) => q.date.localeCompare(p.date));
 }
 
 export function relatedArticles(article: Article, n = 4): Article[] {

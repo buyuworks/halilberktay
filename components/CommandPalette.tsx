@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { ArrowRight, BookOpen, CornerDownLeft, FileText, Headphones, CirclePlay, PenLine, Search, Hash } from "lucide-react";
+import { ArrowRight, BookOpen, CornerDownLeft, FileText, Headphones, CirclePlay, PenLine, Feather, Search, Hash } from "lucide-react";
 import type { ArchiveEntry } from "@/lib/content";
 import type { ContentType } from "@/lib/types";
 import { createSearcher } from "@/lib/search";
@@ -12,6 +12,7 @@ import { Highlight } from "@/components/Highlight";
 import { cx, formatDateShort } from "@/lib/format";
 
 export const TYPE_ICON: Record<ContentType, typeof FileText> = {
+  Blog: Feather,
   Makale: FileText,
   Video: CirclePlay,
   "Ses Kaydı": Headphones,
@@ -19,7 +20,7 @@ export const TYPE_ICON: Record<ContentType, typeof FileText> = {
   "Kenar Notu": PenLine,
 };
 
-const FILTERS: ("Tümü" | ContentType)[] = ["Tümü", "Makale", "Video", "Ses Kaydı", "Kitap", "Kenar Notu"];
+const FILTERS: ("Tümü" | ContentType)[] = ["Tümü", "Blog", "Makale", "Video", "Ses Kaydı", "Kitap", "Kenar Notu"];
 
 type Row =
   | { kind: "entry"; e: ArchiveEntry }

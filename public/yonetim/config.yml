@@ -1,0 +1,134 @@
+# Halil Berktay · yazı ekranı ayarları (Sveltia CMS)
+# Yazılar GitHub'daki depoya kaydedilir; Cloudflare siteyi birkaç dakika içinde yeniden yayımlar.
+backend:
+  name: github
+  repo: buyuworks/halilberktay
+  branch: main
+  commit_messages:
+    create: "Yeni {{collection}}: {{slug}}"
+    update: "Güncellendi ({{collection}}): {{slug}}"
+    delete: "Silindi ({{collection}}): {{slug}}"
+    uploadMedia: "Görsel eklendi: {{path}}"
+    deleteMedia: "Görsel silindi: {{path}}"
+
+app_title: Yazı ekranı · Halil Berktay
+site_url: https://halilberktay.com
+display_url: https://halilberktay.com
+
+media_folder: public/gorseller/blog
+public_folder: /gorseller/blog
+
+slug:
+  encoding: ascii
+  clean_accents: true
+
+collections:
+  - name: blog
+    label: Blog yazıları
+    label_singular: Blog yazısı
+    description: Sitedeki Blog bölümünde yayımlanan yazılar.
+    folder: icerik/blog
+    extension: md
+    format: frontmatter
+    create: true
+    identifier_field: baslik
+    slug: "{{fields.baslik}}"
+    summary: "{{baslik}} · {{tarih | date('DD.MM.YYYY')}}{{taslak | ternary(' · TASLAK', '')}}"
+    sortable_fields: [tarih, baslik]
+    preview_path: /blog/{{slug}}/
+    fields:
+      - { name: baslik, label: Başlık, widget: string }
+      - name: alt_baslik
+        label: Alt başlık
+        hint: İsteğe bağlı. Başlığın altında italik görünür.
+        widget: string
+        required: false
+      - name: tarih
+        label: Yayın tarihi
+        widget: datetime
+        time_format: false
+        format: YYYY-MM-DD
+        default: "{{now}}"
+      - name: taslak
+        label: Taslak (sitede görünmesin)
+        hint: İşaretliyken yazı kaydedilir ama sitede yayımlanmaz.
+        widget: boolean
+        default: false
+      - name: gorsel
+        label: Kapak görseli
+        widget: image
+        required: false
+      - name: gorsel_aciklama
+        label: Görsel açıklaması
+        widget: string
+        required: false
+      - name: body
+        label: Metin
+        widget: richtext
+
+  - name: kenar-notlari
+    label: Kenar Notları
+    label_singular: Kenar notu
+    description: '"Bugünlerde masamda": okunan, izlenen, takip edilen işler, kısa notla.'
+    folder: icerik/kenar-notlari
+    extension: json
+    format: json
+    create: true
+    identifier_field: eser
+    slug: "{{year}}-{{month}}-{{day}}-{{fields.eser}}"
+    summary: "{{eser}} · {{tur}} · {{tarih | date('DD.MM.YYYY')}}"
+    sortable_fields: [tarih, eser]
+    fields:
+      - name: tarih
+        label: Tarih
+        widget: datetime
+        time_format: false
+        format: YYYY-MM-DD
+        default: "{{now}}"
+      - name: tur
+        label: Tür
+        widget: select
+        options: [Kitap, Makale, Video, Gündem]
+        default: Kitap
+      - { name: eser, label: Eserin adı, widget: string }
+      - { name: yazar, label: Yazarı, widget: string, required: false }
+      - name: kaynak
+        label: Yayınevi / kaynak
+        hint: Örnek "Verso, 2023" ya da "Yeniden okuma".
+        widget: string
+        required: false
+      - name: baglanti
+        label: Bağlantı
+        hint: Eserin ya da yazının internet adresi.
+        widget: string
+        required: false
+      - name: not
+        label: Kısa not
+        widget: text
+        required: false
+      - name: konular
+        label: Konular
+        widget: select
+        multiple: true
+        required: false
+        options:
+          - { label: "Erken Cumhuriyet", value: erken-cumhuriyet }
+          - { label: "Osmanlı Tarihi", value: osmanli }
+          - { label: "Osmanlı İktisat Tarihi", value: osmanli-iktisat }
+          - { label: "Solun Tarihi", value: solun-tarihi }
+          - { label: "Devrimler Çağı", value: devrimler }
+          - { label: "Güncel Siyaset", value: guncel-siyaset }
+          - { label: "Feodalizm / ATÜT", value: feodalizm-atut }
+          - { label: "Tarih Yazımı ve Yöntem", value: tarih-yazimi }
+          - { label: "Milliyetçilik", value: milliyetcilik }
+          - { label: "Sömürgecilik ve Emperyalizm", value: somurgecilik }
+          - { label: "Kültür", value: kultur }
+          - { label: "Kürt Meselesi", value: kurt-meselesi }
+          - { label: "Dünya Siyaseti", value: dunya-siyaseti }
+          - { label: "Ortaçağ", value: ortacag }
+      - name: ornek
+        label: Tasarım örneği (yer tutucu)
+        hint: Yalnız tasarım aşamasından kalan örnek kayıtlarda işaretli. Yeni notlarda boş bırakın.
+        widget: boolean
+        default: false
+        required: false
