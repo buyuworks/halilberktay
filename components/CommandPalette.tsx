@@ -26,7 +26,7 @@ type Row =
   | { kind: "entry"; e: ArchiveEntry }
   | { kind: "link"; label: string; hint: string; href: string; icon: typeof FileText };
 
-export function CommandPalette() {
+export function CommandPalette({ showNotes = true }: { showNotes?: boolean }) {
   const router = useRouter();
   const [open, setOpen] = useState(false);
   const [q, setQ] = useState("");
@@ -96,12 +96,12 @@ export function CommandPalette() {
       { kind: "link", label: "Son dizi: Ulusal Kurtuluş Savaşı mı, Milli Mücadele mi?", hint: "14 bölüm · 2026", href: "/yazilar/ulusal-kurtulus-savasi-mi-milli-mucadele-mi/", icon: FileText },
       { kind: "link", label: "Solun Kültür Serüveni", hint: "Video dizisi · Serbestiyet TV", href: "/videolar/?seri=solun-kultur-seruveni", icon: CirclePlay },
       { kind: "link", label: "Bibliyografya", hint: "1983'ten bugüne kitaplar", href: "/kitaplar/", icon: BookOpen },
-      { kind: "link", label: "Kenar Notları", hint: "Bugünlerde masamda", href: "/kenar-notlari/", icon: PenLine },
+      ...(showNotes ? [{ kind: "link", label: "Kenar Notları", hint: "Bugünlerde masamda", href: "/kenar-notlari/", icon: PenLine } as Row] : []),
       ...(["feodalizm-atut", "erken-cumhuriyet", "solun-tarihi", "devrimler"] as const).map(
         (t): Row => ({ kind: "link", label: TOPICS[t].label, hint: "Konu sayfası", href: `/konular/${t}/`, icon: Hash }),
       ),
     ],
-    [],
+    [showNotes],
   );
 
   const rows: Row[] = q.trim() ? results.map((e) => ({ kind: "entry", e })) : quick;

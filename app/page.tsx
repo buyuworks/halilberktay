@@ -1,8 +1,8 @@
-import { HomeRest, NotesColumn } from "@/components/HomeSections";
+import { HomeRest, BlogColumn } from "@/components/HomeSections";
 import { HeroSearchLink } from "@/components/HeroBits";
 
-/* ÖNERİ B (varsayılan): ilk ekranda portre ve Kenar Notları yan yana.
-   Portre küçülür (8 sütun), sağ 4 sütunda son iki not. */
+/* İlk ekranda portre ve Blog yan yana.
+   Portre 8 sütun, sağ 4 sütunda Blog'un son yazıları. */
 
 function Name({ onDark }: { onDark?: boolean }) {
   return (
@@ -58,7 +58,7 @@ export default function HomePage() {
             </div>
           </div>
           <div className="lg:col-span-4 border-t border-rule pt-10 lg:border-t-0 lg:pt-0 lg:border-l lg:pl-10 xl:pl-12">
-            <NotesColumn count={2} />
+            <BlogColumn count={3} />
           </div>
         </div>
       </section>

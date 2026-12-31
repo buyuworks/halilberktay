@@ -53,3 +53,7 @@ function oku(): RadarItem[] {
 }
 
 export const RADAR: RadarItem[] = oku();
+
+/** Halil Berktay'ın kendi eklediği (örnek olmayan) en az bir not var mı?
+    Yoksa Kenar Notları menüde, aramada ve site haritasında gösterilmez; sayfa yerinde durur. */
+export const HAS_REAL_NOTES = RADAR.some((r) => !r.placeholder);

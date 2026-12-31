@@ -6,11 +6,12 @@ import { useEffect, useState } from "react";
 import { Menu, Search, X } from "lucide-react";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { cx } from "@/lib/format";
-import { NAV, openSearch } from "@/lib/nav";
+import { navItems, openSearch } from "@/lib/nav";
 import { loadArchiveIndex } from "@/lib/useArchiveIndex";
 
 
-export function SiteHeader() {
+export function SiteHeader({ showNotes = true }: { showNotes?: boolean }) {
+  const NAV = navItems(showNotes);
   const path = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [menu, setMenu] = useState(false);

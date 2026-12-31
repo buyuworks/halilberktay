@@ -8,6 +8,9 @@ export const NAV = [
   { href: "/biyografi/", label: "Biyografi" },
 ];
 
+export const NOTES_HREF = "/kenar-notlari/";
+export const navItems = (showNotes: boolean) => (showNotes ? NAV : NAV.filter((n) => n.href !== NOTES_HREF));
+
 export function openSearch(q?: string) {
   window.dispatchEvent(new CustomEvent("hb:open-search", { detail: q }));
 }

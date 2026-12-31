@@ -93,6 +93,43 @@ export function NotesColumn({ count = 3 }: { count?: number }) {
   );
 }
 
+/** Ana sayfa ilk ekran, sağ sütun: Blog'un son yazıları */
+export function BlogColumn({ count = 3 }: { count?: number }) {
+  const posts = BLOG.slice(0, count);
+  return (
+    <aside aria-labelledby="blog-baslik" className="flex flex-col h-full">
+      <div>
+        <p className="kicker text-accent">Blog</p>
+        <h2 id="blog-baslik" className="font-display text-[2rem] leading-tight mt-2">Son yazılar</h2>
+      </div>
+      <div className="mt-9 flex-1">
+        {posts.length === 0 ? (
+          <p className="font-display text-[1.22rem] leading-snug text-ink-soft">İlk yazı yakında burada.</p>
+        ) : (
+          <ol>
+            {posts.map((p) => (
+              <li key={p.slug} className="py-6 border-t border-rule first:border-t-0 first:pt-0">
+                <Link href={blogHref(p)} className="group block">
+                  <span className="meta">{formatDate(p.date)}</span>
+                  <span className="block mt-2 font-display text-[1.45rem] leading-snug link-underline">{p.title}</span>
+                  {p.subtitle && <span className="block mt-2 font-display italic text-[1.1rem] text-ink-soft leading-snug">{p.subtitle}</span>}
+                  <span className="meta block mt-2">{p.readingTime} dk okuma</span>
+                </Link>
+              </li>
+            ))}
+          </ol>
+        )}
+      </div>
+      {posts.length > 0 && (
+        <Link href="/blog/" className="group inline-flex items-center gap-2 text-sm text-accent mt-6">
+          <span className="link-underline">Tüm yazılar</span>
+          <ArrowRight size={15} className="transition-transform group-hover:translate-x-1" />
+        </Link>
+      )}
+    </aside>
+  );
+}
+
 export function NotesStrip() {
   return (
     <section className={`${WRAP} pt-14 lg:pt-16`} aria-labelledby="notlar-serit">
@@ -115,33 +152,6 @@ export function HomeRest() {
 
   return (
     <>
-      {/* ——— BLOG: son yazılar (yalnız yazı varsa görünür) ——— */}
-      {BLOG.length > 0 && (
-        <section className={`${WRAP} ${GAP}`} aria-labelledby="blog-baslik">
-          <div className="rule-double pt-6 flex items-end justify-between gap-6 mb-10">
-            <div>
-              <p className="kicker text-accent">Blog</p>
-              <h2 id="blog-baslik" className="font-display text-headline mt-3 tracking-[-0.01em]">Son yazılar</h2>
-            </div>
-            <Link href="/blog/" className="group hidden sm:inline-flex items-center gap-2 text-sm text-ink-soft hover:text-accent shrink-0">
-              <span className="link-underline">Tüm yazılar</span>
-              <ArrowRight size={15} className="transition-transform group-hover:translate-x-1" />
-            </Link>
-          </div>
-          <ol className="grid md:grid-cols-3 gap-x-12 gap-y-10">
-            {BLOG.slice(0, 3).map((p) => (
-              <li key={p.slug} className="pt-5 border-t border-rule">
-                <Link href={blogHref(p)} className="group block">
-                  <span className="meta">{formatDate(p.date)}</span>
-                  <span className="block mt-2 font-display text-[1.6rem] leading-snug link-underline">{p.title}</span>
-                  {p.subtitle && <span className="block mt-2 font-display italic text-lg text-ink-soft leading-snug">{p.subtitle}</span>}
-                </Link>
-              </li>
-            ))}
-          </ol>
-        </section>
-      )}
-
       {/* ——— SON DİZİ: başlık solda, son 4 bölüm sağda ——— */}
       <section className={`${WRAP} ${GAP}`} aria-labelledby="dizi-baslik">
         <div className="rule-double pt-6 grid lg:grid-cols-12 gap-12 lg:gap-16">

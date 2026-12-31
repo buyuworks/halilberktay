@@ -1,9 +1,10 @@
 import Link from "next/link";
-import { NAV } from "@/lib/nav";
+import { navItems } from "@/lib/nav";
 import { TOPICS } from "@/data/topics";
 import type { TopicId } from "@/lib/types";
 
-export function SiteFooter() {
+export function SiteFooter({ showNotes = true }: { showNotes?: boolean }) {
+  const NAV = navItems(showNotes);
   return (
     <footer className="mt-24 border-t border-rule-strong bg-paper">
       <div className="mx-auto max-w-page px-4 sm:px-6 lg:px-10 py-14 grid gap-10 md:grid-cols-12">
