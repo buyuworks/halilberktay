@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { RADAR } from "@/data/radar";
+import { RADAR, HAS_REAL_NOTES } from "@/data/radar";
 import { RadarFeed } from "@/components/RadarFeed";
 import { ImageSlot } from "@/components/ImageSlot";
 import { GORSEL } from "@/components/HomeSections";
@@ -7,6 +7,8 @@ import { GORSEL } from "@/components/HomeSections";
 export const metadata: Metadata = {
   title: "Kenar Notları",
   description: "Halil Berktay'ın bugünlerde okudukları, izledikleri ve takip ettikleri, kısa notlarıyla.",
+  // Yalnız örnek kayıtlar varken arama motorlarına kapalı
+  ...(HAS_REAL_NOTES ? {} : { robots: { index: false, follow: true } }),
 };
 
 export default function RadarPage() {

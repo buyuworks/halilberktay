@@ -96,7 +96,7 @@ export function buildIndex(): ArchiveEntry[] {
     tags: x.tags,
     kind: x.role,
   }));
-  const r: ArchiveEntry[] = RADAR.map((x: RadarItem) => ({
+  const r: ArchiveEntry[] = RADAR.filter((x) => !x.placeholder).map((x: RadarItem) => ({
     id: x.id,
     type: "Kenar Notu",
     title: x.itemTitle,
