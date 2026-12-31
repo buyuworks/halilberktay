@@ -1,0 +1,4 @@
+# Blog adresleri 31 Aralık 2026'da Kenar Notları'na taşındı
+/blog/rss.xml  /kenar-notlari/rss.xml  301
+/blog/*        /kenar-notlari/:splat  301
+/blog          /kenar-notlari/        301

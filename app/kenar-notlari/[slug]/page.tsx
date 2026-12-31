@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight } from "lucide-react";
-import { BLOG, blogHref } from "@/lib/blog";
+import { NOTLAR as BLOG, notHref as blogHref } from "@/lib/notlar";
+import { NOTLAR_BOLUMU } from "@/lib/section";
 import { formatDate } from "@/lib/format";
 import { ReadingProgress, ReaderControls } from "@/components/ReaderTools";
 
@@ -52,7 +53,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
 
       <header className="mx-auto max-w-page px-4 sm:px-6 lg:px-10 pt-10 sm:pt-16">
         <nav className="meta flex items-center gap-2" aria-label="Konum">
-          <Link href="/blog/" className="hover:text-ink">Blog</Link>
+          <Link href={NOTLAR_BOLUMU.yol} className="hover:text-ink">{NOTLAR_BOLUMU.ad}</Link>
         </nav>
         <div className="max-w-4xl mt-8">
           <h1 className="font-display text-[2.4rem] sm:text-[3.6rem] lg:text-[4.2rem] leading-[1.03] tracking-[-0.02em]" style={{ textWrap: "balance" } as React.CSSProperties}>
