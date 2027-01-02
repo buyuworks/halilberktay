@@ -7,7 +7,7 @@ gorsel: ''
 gorsel_aciklama: ''
 ---
 
-Başlarken veya tekrar başlarken. Ne zamandır hayal ediyordum. Geçmişte de böyle sortiler yapmış, sürdürememiştim. Gene öyle olur diye korktuğumdan, habire erteledim.
+  Başlarken veya tekrar başlarken. Ne zamandır hayal ediyordum. Geçmişte de böyle sortiler yapmış, sürdürememiştim. Gene öyle olur diye korktuğumdan, habire erteledim.
 
 Ama sonunda, kendi başıma düşünmekten sıkıldım sanırım. Çok şeyi bastırmaya, içimde saklamaya dayanamadım. Nihayet attım bu adımı. Yıllar sonra, kendi web sitem oldu. Çok eski öğrencim, Sabancı Üniversitesi Yaz Okulu’ndan çalışma arkadaşım Sena Balkaya tasarladı, kurdu ve yönetecek. Geçmiş yazılarımı, kitaplarımı, ders notlarımı, PowerPoint sunuşlarımı, videolarımı, YouTube’larımı yükledi, yüklüyor. Her şeyim bir yerde, bir arada olsun istedim. Tabii neredeyse unuttuklarım, atladıklarım da var (veya Neruda gibi unutmak istesem de unutmamak gerekenlerim). Bir yığın imzasız _AnaBritannica_ maddesi olmalı, örneğin. Daha gerilerde, hele gençlik ve militan solculuk yıllarımdan ne kadarını bulabiliriz, bilmiyorum. _Taraf_ ve _Serbestiyet_ öncesinde, tek tük _Türk Solu_, sonra _Aydınlık_ ve _Proleter Devrimci Aydınlık_, _İşçi Köylü_, _Halkın Sesi_ vb koleksiyonlarına da bakmak lâzım. Az buz değil; 1947-1987 desek, şu âna kadarki ömrümün neredeyse yarısını vermişim. Bu da bir gerçek. Reddedecek, yok sayacak değilim. Bizler de, bizim kuşak veya kuşaklar da bir bakıma tarih olduk. Her türlü geçmişe nasıl bakıyorsam, kendime de öyle bakabilmeliyim. Yer yer çok ama çok canımı yaksa da, kişisel ve bilimsel dürüstlüğün gereği.
 
